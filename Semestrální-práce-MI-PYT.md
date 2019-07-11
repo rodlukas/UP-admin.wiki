@@ -1,9 +1,8 @@
-# Semestrální práce MI-PYT
 * Cílem je rozšířit stávající a v současné době používanou webovou aplikaci pro projekt [Úspěšný prvňáček](https://uspesnyprvnacek.cz/).
 * **Veškeré info o aplikaci je dostupné v [docs/README.md](README.md).** Tam je také na konci popsána struktura celého repozitáře.
 * Kódy řešení budou opět v tomto repozitáři.
 
-## Úkol
+# Úkol
 **Kompletní pokrytí celé aplikace testy:**
 * aplikace v současné době obsahuje pouze několik jednoduchých *smoke* testů
     * viz. [/admin/tests](/admin/tests) a [/api/tests](/api/tests) - 
