@@ -34,7 +34,7 @@ context.browser.save_screenshot(f'{file}.png')
 ```
 
 ## Manuální spuštění produkce na vývojovém prostředí
-1. v `.env` nastavíme `MANUAL_PRODUCTION=True`
+1. v souboru `.env` nastavíme `MANUAL_PRODUCTION=True`
 2. `yarn install` (z rootu, automaticky se pak provede i build)
 3. přes `manage.py` spustit:
     1. `collectstatic --settings=up.production_settings --noinput`
