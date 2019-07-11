@@ -22,7 +22,7 @@
     3. přenos dat ze staré (`DATABASE_URL`) do nové DB (`HEROKU_POSTGRESQL_COLOR`): `heroku pg:copy DATABASE_URL HEROKU_POSTGRESQL_COLOR`
     4. nastavení nové DB jako primární: `heroku pg:promote HEROKU_POSTGRESQL_COLOR`
     5. deaktivace maintanance mode: `heroku maintenance:off`
-* CZ řazení - viz [heroku dokumentace](https://help.heroku.com/JSPK1LZU/how-to-change-an-order-result-by-locale-on-heroku-postgres) a příslušný [soubor](/admin/migrations/0037_auto_20190202_0956.py) s migrací
+* CZ řazení - viz [heroku dokumentace](https://help.heroku.com/JSPK1LZU/how-to-change-an-order-result-by-locale-on-heroku-postgres) a příslušný [soubor](https://github.com/rodlukas/UP-admin/tree/master/admin/migrations/0037_auto_20190202_0956.py) s migrací
 
 ## testování
 V případě problémech při UI testování použít [TerminalImageViewer](https://github.com/stefanhaustein/TerminalImageViewer) a snímek získat takto:
@@ -35,7 +35,7 @@ context.browser.save_screenshot(f'{file}.png')
 
 ## Manuální spuštění produkce na vývojovém prostředí
 1. v souboru `.env` nastavíme `MANUAL_PRODUCTION=True`
-2. `yarn install` (z rootu, automaticky se pak provede i build)
+2. `yarn install` (z kořenového adresáře - automaticky se pak provede i build)
 3. přes `manage.py` spustit:
     1. `collectstatic --settings=up.production_settings --noinput`
     2. `runserver --settings=up.production_settings 0.0.0.0:8000`
