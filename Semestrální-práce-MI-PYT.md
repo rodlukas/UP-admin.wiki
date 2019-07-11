@@ -1,3 +1,8 @@
+> ### **_tato stránka je zastaralá_**
+> je zde jen pro zachování informací o práci na aplikaci v rámci MI-PYT
+
+***
+
 * Cílem je rozšířit stávající a v současné době používanou webovou aplikaci pro projekt [Úspěšný prvňáček](https://uspesnyprvnacek.cz/).
 * **Veškeré info o aplikaci je dostupné v [docs/README.md](README.md).** Tam je také na konci popsána struktura celého repozitáře.
 * Kódy řešení budou opět v tomto repozitáři.
