@@ -32,3 +32,10 @@ from random import randint
 file = randint(0, 100000)
 context.browser.save_screenshot(f'{file}.png')
 ```
+
+## Manuální spuštění produkce na vývojovém prostředí
+1. v `.env` nastavíme `MANUAL_PRODUCTION=True`
+2. `yarn install` (z rootu, automaticky se pak provede i build)
+3. přes `manage.py` spustit:
+    1. `collectstatic --settings=up.production_settings --noinput`
+    2. `runserver --settings=up.production_settings 0.0.0.0:8000`
