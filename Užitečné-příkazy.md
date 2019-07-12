@@ -50,11 +50,12 @@ context.browser.save_screenshot(f'{file}.png')
 ---
 
 ## Import a export dat v PostgreSQL na Windows
-* export dat z DB: `C:\Program Files\PostgreSQL\11\bin> pg_dump --table "^admin_*" --data-only --dbname up -U postgres > sample_data.pgsql`
+Je potřeba mít v `PATH` vloženo `C:\Program Files\PostgreSQL\11\bin`
+* export dat z DB: `> pg_dump --table "^admin_*" --data-only --dbname up -U postgres > sample_data.pgsql`
 * smazání tabulek s daty v DB: 
    ```batch
-   C:\Program Files\PostgreSQL\11\bin> psql -U postgres --dbname up
+   > psql -U postgres --dbname up
    up=# TRUNCATE TABLE admin_application, admin_course, admin_group, admin_lecture, admin_membership, admin_client, admin_attendancestate, admin_attendance CASCADE;
    up=# exit
    ```
-* import dat do DB: `C:\Program Files\PostgreSQL\11\bin> psql --dbname up -U postgres -f sample_data.pgsql`
+* import dat do DB: `> psql --dbname up -U postgres -f sample_data.pgsql`
