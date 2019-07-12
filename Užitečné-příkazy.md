@@ -39,3 +39,10 @@ context.browser.save_screenshot(f'{file}.png')
 3. přes `manage.py` spustit:
     1. `collectstatic --settings=up.production_settings --noinput`
     2. `runserver --settings=up.production_settings 0.0.0.0:8000`
+> **Poznámka: otevření aplikace na jiném zařízení v síti**
+> 
+> Aplikace je připravena také na zobrazení z dalších zařízeních v síti (např. z mobilního telefonu). Obvykle je potřeba provést tyto 2 kroky:
+> 1. povolit Python a Node.js ve firewallu (např. na chvíli aktivovat interaktivní režim ESETu),
+> 2. na mobilním zařízení zadat privátní IP adresu počítače, na kterém běží server (zobrazí se např. při spouštění webpack-dev-serveru)
+>
+> ⚠️ Při změně privátní adresy počítače je potřeba restartovat webpack-dev-server
