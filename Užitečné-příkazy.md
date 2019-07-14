@@ -1,4 +1,3 @@
-
 ## yarn/pipenv
 
 | yarn                  | pipenv                                        |
@@ -22,40 +21,41 @@
     3. přenos dat ze staré (`DATABASE_URL`) do nové DB (`HEROKU_POSTGRESQL_COLOR`): `heroku pg:copy DATABASE_URL HEROKU_POSTGRESQL_COLOR`
     4. nastavení nové DB jako primární: `heroku pg:promote HEROKU_POSTGRESQL_COLOR`
     5. deaktivace maintanance mode: `heroku maintenance:off`
-* CZ řazení - viz [heroku dokumentace](https://help.heroku.com/JSPK1LZU/how-to-change-an-order-result-by-locale-on-heroku-postgres) a příslušný [soubor](https://github.com/rodlukas/UP-admin/tree/master/admin/migrations/0037_auto_20190202_0956.py) s migrací
+* **CZ řazení** - viz [heroku dokumentace](https://help.heroku.com/JSPK1LZU/how-to-change-an-order-result-by-locale-on-heroku-postgres) a příslušný [soubor](https://github.com/rodlukas/UP-admin/tree/master/admin/migrations/0037_auto_20190202_0956.py) s migrací
 
 ## testování
-V případě problémech při UI testování použít [TerminalImageViewer](https://github.com/stefanhaustein/TerminalImageViewer) a snímek získat takto:
+V případě problémů při UI testování lze pořídit screenshot
 ```python
-from random import randint
-    
-file = randint(0, 100000)
-context.browser.save_screenshot(f'{file}.png')
+import time
+filename = time.strftime("%Y%m%d-%H%M%S")
+context.browser.save_screenshot(f'{filename}.png')
 ```
+Ten se pak dá ve vzdáleném terminálu zobrazit díky **[TerminalImageViewer](https://github.com/stefanhaustein/TerminalImageViewer)**.
 
 ## Manuální spuštění produkce na vývojovém prostředí
-1. v souboru `.env` nastavíme `MANUAL_PRODUCTION=True`
-2. `yarn install` (z kořenového adresáře - automaticky se pak provede i build)
+1. v souboru **`.env` nastavíme `MANUAL_PRODUCTION=True`**
+2. **`yarn install`** (z kořenového adresáře – automaticky se pak provede i build)
 3. přes `manage.py` spustit:
-    1. `collectstatic --settings=up.production_settings --noinput`
-    2. `runserver --settings=up.production_settings 0.0.0.0:8000`
+    1. **`collectstatic --settings=up.production_settings --noinput`**
+    2. **`runserver --settings=up.production_settings 0.0.0.0:8000`**
 > **Poznámka: otevření aplikace na jiném zařízení v síti**
 > 
 > Aplikace je připravena také na zobrazení z dalších zařízeních v síti (např. z mobilního telefonu). Obvykle je potřeba provést tyto 2 kroky:
 > 1. povolit Python a Node.js ve firewallu (např. na chvíli aktivovat interaktivní režim ESETu),
 > 2. na mobilním zařízení zadat privátní IP adresu počítače, na kterém běží server (zobrazí se např. při spouštění webpack-dev-serveru)
 >
-> ⚠️ Při změně privátní adresy počítače je potřeba restartovat webpack-dev-server
+> ⚠️ Při změně privátní adresy počítače je potřeba restartovat webpack-dev-server.
 
 ---
 
 ## Import a export dat v PostgreSQL na Windows
-Je potřeba mít v `PATH` vloženo `C:\Program Files\PostgreSQL\11\bin`
-* export dat z DB: `> pg_dump --table "^admin_*" --data-only --dbname up -U postgres > sample_data.pgsql`
-* smazání tabulek s daty v DB: 
+> ⚠️ Je potřeba mít v `PATH` vloženo `C:\Program Files\PostgreSQL\11\bin`.
+
+* export dat aplikace z DB: `> pg_dump --table "^admin_*" --data-only --dbname up -U postgres > sample_data.pgsql`
+* smazání tabulek s daty aplikace v DB: 
    ```batch
    > psql -U postgres --dbname up
    up=# TRUNCATE TABLE admin_application, admin_course, admin_group, admin_lecture, admin_membership, admin_client, admin_attendancestate, admin_attendance CASCADE;
    up=# exit
    ```
-* import dat do DB: `> psql --dbname up -U postgres -f sample_data.pgsql`
+* import dat aplikace do DB: `> psql --dbname up -U postgres -f sample_data.pgsql`
