@@ -59,3 +59,6 @@ Ten se pak dá ve vzdáleném terminálu zobrazit díky **[TerminalImageViewer](
    up=# exit
    ```
 * import dat aplikace do DB: `> psql --dbname up -U postgres -f sample_data.pgsql`
+
+## Další příkazy
+* zobrazení obsahu `zip`u: `unzip -l frontend.zip`
