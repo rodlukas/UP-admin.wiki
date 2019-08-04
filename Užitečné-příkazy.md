@@ -3,7 +3,7 @@
 | yarn                  | pipenv                                        |
 | -----------           | -----------                                   |
 | `yarn outdated`       | `pipenv update --outdated`                    |
-| `yarn add/remove/upgrade [package \| package@version]`, `--dev` přepínač   | `pipenv install/uninstall/update [ \| pkg]`, `--dev` přepínač        |
+| `yarn add/remove/upgrade [package \| package@version]`, `--dev` přepínač, `yarn upgrade-interactive [--latest]`   | `pipenv install/uninstall/update [ \| pkg]`, `--dev` přepínač        |
 | `yarn install`        | `pipenv install`, `--dev` přepínač            |
 | ---                   | aktivace virt. prostředí: `pipenv shell`      |
 
