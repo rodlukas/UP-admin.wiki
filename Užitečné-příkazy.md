@@ -44,7 +44,7 @@ Ten se pak dá ve vzdáleném terminálu zobrazit díky **[TerminalImageViewer](
 > 1. povolit Python a Node.js ve firewallu (např. na chvíli aktivovat interaktivní režim ESETu),
 > 2. na mobilním zařízení zadat privátní IP adresu počítače, na kterém běží server (zobrazí se např. při spouštění webpack-dev-serveru)
 >
-> ⚠️ Při změně privátní adresy počítače je potřeba restartovat webpack-dev-server.
+> ⚠️ Pro připojení je výhodnější použít hostname, pokud se zařízení se serverem např. přepojí z Wi-Fi na Etherent, musela by se samozřejmě měnit v telefonu IP adresa (webpack-dev-server není potřeba restartovat, protože je závislý na hostname)
 
 ---
 
