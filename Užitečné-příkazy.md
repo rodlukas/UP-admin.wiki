@@ -59,7 +59,7 @@ Ten se pak dá ve vzdáleném terminálu zobrazit díky **[TerminalImageViewer](
    up=# TRUNCATE TABLE admin_application, admin_course, admin_group, admin_lecture, admin_membership, admin_client, admin_attendancestate, admin_attendance CASCADE;
    up=# exit
    ```
-* import dat aplikace do DB: `> psql --dbname up -U postgres -f sample_data.pgsql`
+* import dat aplikace do DB: `> psql --dbname up -U postgres -f scripts/sql/sample_data.pgsql`
 
 ## Další příkazy
 * zobrazení obsahu `zip`u: `unzip -l frontend.zip`
