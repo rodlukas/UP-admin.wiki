@@ -1,5 +1,8 @@
 ## Články pro inspiraci
 
+### flow, static type checking
+* https://blog.acolyer.org/2017/09/19/to-type-or-not-to-type-quantifying-detectable-bugs-in-javascript/
+
 ### statické soubory
 * [nwb](https://github.com/insin/nwb) s pomocí [tutoriálu](https://tamhv.github.io/2018/05/14/Setup-django-with-react-using-nwb/)
     * HMR: viz. [nwb faq](https://github.com/insin/nwb/blob/master/docs/FAQ.md#how-can-i-use-react-hot-loader-instead-of-react-transform) - využití nového [react-hot-loader](https://github.com/gaearon/react-hot-loader) spolu s nádstavbou [React-🔥-Dom](https://github.com/hot-loader/react-dom) pro fungování hooků
