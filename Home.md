@@ -10,6 +10,14 @@
 | `yarn install`        | `pipenv install`, `--dev` přepínač            |
 | ---                   | aktivace virt. prostředí: `pipenv shell`      |
 
+## python
+pro simulaci casove prodlevy pozadavku ve view v pythonu lze pouzit:
+```python
+    def get_queryset(self):
+        import time
+        time.sleep(10)
+        return AttendanceState.objects.all()
+```
 ## HEROKU
 * **vytvoření uživatele:** `heroku run python manage.py createsuperuser --settings=up.production_settings -a uspesnyprvnacek`
 * **připojení k DB z externí aplikace** - je potřeba přidat do URI na konec `?sslmode=require`
