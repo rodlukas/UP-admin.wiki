@@ -75,3 +75,4 @@ Ten se pak dá ve vzdáleném terminálu zobrazit díky **[TerminalImageViewer](
 * zobrazení obsahu `zip`u: `unzip -l frontend.zip`
 * skrytí klientů v aplikaci - v js konzoli zavolat `toggleGdpr()`
 * hledání dead code [vulture](https://github.com/jendrikseipp/vulture/): `vulture --ignore-names step_impl,login_logout,applications,attendancestates,clients,courses,groups,helpers,lectures tests\api_steps\xxx.py`
+* smazání cache eslint: `rm -rf node_modules/.cache/eslint-loader`
