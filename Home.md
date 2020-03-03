@@ -21,17 +21,21 @@ pro simulaci casove prodlevy pozadavku ve view v pythonu lze pouzit:
 ## HEROKU
 * **vytvoření uživatele:** `heroku run python manage.py createsuperuser --settings=up.production_settings -a uspesnyprvnacek`
 * **připojení k DB z externí aplikace** - je potřeba přidat do URI na konec `?sslmode=require`
+
 * **kopírování DB mezi aplikacemi:** 
     * **staging** → **testing**: `heroku pg:copy uspesnyprvnacek-staging::DATABASE_URL DATABASE_URL --confirm uspesnyprvnacek-testing -a uspesnyprvnacek-testing`
 * **naplánování pravidelné zálohy DB:** `heroku pg:backups:schedule DATABASE_URL --at "03:00 Europe/Prague" -a uspesnyprvnacek`
+
     * **výpis záloh:** `heroku pg:backups -a uspesnyprvnacek`
 * **upgrade PostgreSQL:** ([heroku docs](https://devcenter.heroku.com/articles/upgrading-heroku-postgres-databases#upgrading-with-pg-copy))
-    * všechny příkazy nutné doplnit `-a uspesnyprvnacek-testing/uspesnyprvnacek-staging/uspesnyprvnacek`
+    > všechny příkazy nutné doplnit `-a uspesnyprvnacek-testing/uspesnyprvnacek-staging/uspesnyprvnacek`
     1. vytvoření nové DB (trvá několik minut): `heroku addons:create heroku-postgresql:hobby-dev`
     2. maintanance mode aktivace (aby nikdo nic nezapsal): `heroku maintenance:on`
     3. přenos dat ze staré (`DATABASE_URL`) do nové DB (`HEROKU_POSTGRESQL_COLOR`): `heroku pg:copy DATABASE_URL HEROKU_POSTGRESQL_COLOR`
     4. nastavení nové DB jako primární: `heroku pg:promote HEROKU_POSTGRESQL_COLOR`
     5. deaktivace maintanance mode: `heroku maintenance:off`
+    6. smazání staré DB: `heroku addons:destroy HEROKU_POSTGRESQL_LAVENDER`
+
 * **CZ řazení** - viz [heroku dokumentace](https://help.heroku.com/JSPK1LZU/how-to-change-an-order-result-by-locale-on-heroku-postgres) a příslušný [soubor](https://github.com/rodlukas/UP-admin/tree/master/admin/migrations/0037_auto_20190202_0956.py) s migrací
 
 ## testování
