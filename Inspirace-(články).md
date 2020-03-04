@@ -11,6 +11,7 @@ vychazi mj. z:
 
 dalsi inspirace:
 * https://www.sanity.io/blog/from-flow-to-typescript
+* https://jamie.build/adopting-flow-and-typescript.html
 
 ### flow, static type checking
 * https://blog.acolyer.org/2017/09/19/to-type-or-not-to-type-quantifying-detectable-bugs-in-javascript/
