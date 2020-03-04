@@ -7,6 +7,10 @@ vychazi mj. z:
 * https://github.com/microsoft/TypeScript-Babel-Starter
 * https://github.com/a-tarasyuk/react-webpack-typescript-babel
 * https://eslint.org/blog/2019/01/future-typescript-eslint
+* https://github.com/typescript-cheatsheets/react-typescript-cheatsheet
+
+dalsi inspirace:
+* https://www.sanity.io/blog/from-flow-to-typescript
 
 ### flow, static type checking
 * https://blog.acolyer.org/2017/09/19/to-type-or-not-to-type-quantifying-detectable-bugs-in-javascript/
