@@ -10,6 +10,12 @@ vychazi mj. z:
 * https://eslint.org/blog/2019/01/future-typescript-eslint
 * https://github.com/typescript-cheatsheets/react-typescript-cheatsheet
 
+HOC v TS:
+* https://medium.com/@xfor/typescript-react-hocs-context-api-cb46da611f12
+* https://stackoverflow.com/questions/51083920/how-to-handle-props-injected-by-hoc-in-react-with-typescript
+* https://github.com/typescript-cheatsheets/react-typescript-cheatsheet/blob/master/HOC.md
+* https://www.pluralsight.com/guides/higher-order-composition-typescript-react
+
 dalsi inspirace:
 * https://www.sanity.io/blog/from-flow-to-typescript
 * https://jamie.build/adopting-flow-and-typescript.html
