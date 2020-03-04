@@ -4,6 +4,7 @@
 vychazi mj. z:
 * https://github.com/gaearon/react-hot-loader#typescript + https://github.com/gaearon/react-hot-loader/tree/master/examples/typescript
 * https://www.typescriptlang.org/docs/handbook/react-&-webpack.html
+* https://www.typescriptlang.org/docs/handbook/migrating-from-javascript.html
 * https://github.com/microsoft/TypeScript-Babel-Starter
 * https://github.com/a-tarasyuk/react-webpack-typescript-babel
 * https://eslint.org/blog/2019/01/future-typescript-eslint
@@ -12,6 +13,7 @@ vychazi mj. z:
 dalsi inspirace:
 * https://www.sanity.io/blog/from-flow-to-typescript
 * https://jamie.build/adopting-flow-and-typescript.html
+* https://blog.logrocket.com/choosing-between-babel-and-typescript-4ed1ad563e41/
 
 ### flow, static type checking
 * https://blog.acolyer.org/2017/09/19/to-type-or-not-to-type-quantifying-detectable-bugs-in-javascript/
