@@ -69,9 +69,8 @@ Ten se pak dá ve vzdáleném terminálu zobrazit díky **[TerminalImageViewer](
 * export dat aplikace z DB: `> pg_dump --table "^admin_*" --data-only --dbname up -U postgres > sample_data.pgsql`
 * smazání tabulek s daty aplikace v DB: 
    ```batch
-   > psql -U postgres --dbname up
-   up=# TRUNCATE TABLE admin_application, admin_course, admin_group, admin_lecture, admin_membership, admin_client, admin_attendancestate, admin_attendance CASCADE;
-   up=# exit
+   > psql -U postgres --dbname up -c "TRUNCATE TABLE admin_application, admin_course, admin_group, admin_lecture, admin_membership, admin_client, admin_attendancestate, admi
+n_attendance CASCADE;"
    ```
 * import dat aplikace do DB: `> psql --dbname up -U postgres -f scripts/sql/sample_data.pgsql`
 
