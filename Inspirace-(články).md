@@ -9,6 +9,7 @@ vychazi mj. z:
 * https://github.com/a-tarasyuk/react-webpack-typescript-babel
 * https://eslint.org/blog/2019/01/future-typescript-eslint
 * https://github.com/typescript-cheatsheets/react-typescript-cheatsheet
+* https://medium.com/@martin_hotell/10-typescript-pro-tips-patterns-with-or-without-react-5799488d6680
 
 HOC v TS:
 * https://medium.com/@xfor/typescript-react-hocs-context-api-cb46da611f12
