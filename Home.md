@@ -1,5 +1,3 @@
-# Další odkazy
-* https://github.com/flow-typed/flow-typed
 # Užitečné příkazy
 ## yarn/pipenv
 
