@@ -1,5 +1,13 @@
 ## Články pro inspiraci
 
+### CSP
+* https://adamj.eu/tech/2019/04/10/how-to-score-a+-for-security-headers-on-your-django-website/
+* https://medium.com/@brixlabs/implementing-content-security-policy-csp-in-django-site-a1df8f1c4f5d
+* https://blog.dareboost.com/en/2018/03/deploying-csp-a-5-step-approach/
+* https://dev.to/mattferderer/what-is-csp-why--how-to-add-it-to-your-website-28df
+* https://www.root.cz/clanky/bezpecnejsi-web-s-hlavickou-content-security-policy/
+* https://securityheaders.cz/csp
+
 ### TS
 vychazi mj. z:
 * https://github.com/gaearon/react-hot-loader#typescript + https://github.com/gaearon/react-hot-loader/tree/master/examples/typescript
