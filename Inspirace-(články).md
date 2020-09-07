@@ -1,5 +1,9 @@
 ## Články pro inspiraci
 
+### react unit testing
+* https://kentcdodds.com/blog/stop-mocking-fetch
+* https://www.robinwieruch.de/react-testing-library
+
 ### CSP
 * https://adamj.eu/tech/2019/04/10/how-to-score-a+-for-security-headers-on-your-django-website/
 * https://medium.com/@brixlabs/implementing-content-security-policy-csp-in-django-site-a1df8f1c4f5d
