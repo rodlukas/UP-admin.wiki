@@ -64,7 +64,7 @@ Ten se pak dá ve vzdáleném terminálu zobrazit díky **[TerminalImageViewer](
 ## Import a export dat v PostgreSQL na Windows
 > ⚠️ Je potřeba mít v `PATH` vloženo `C:\Program Files\PostgreSQL\11\bin`.
 
-* export dat aplikace z DB: `> pg_dump --table "^admin_*" --data-only --dbname up -U postgres > sample_data.pgsql`
+* export dat aplikace z DB: `> pg_dump --column-inserts --table "^admin_*" --data-only --dbname up -U postgres > sample_data.pgsql`
 * smazání tabulek s daty aplikace v DB: 
    ```batch
    > psql -U postgres --dbname up -c "TRUNCATE TABLE admin_application, admin_course, admin_group, admin_lecture, admin_membership, admin_client, admin_attendancestate, admin_attendance CASCADE;"
