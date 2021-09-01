@@ -17,7 +17,7 @@ pro simulaci casove prodlevy pozadavku ve view v pythonu lze pouzit:
         return AttendanceState.objects.all()
 ```
 ## HEROKU
-* **vytvoření uživatele:** `heroku run python manage.py createsuperuser --settings=up.production_settings -a uspesnyprvnacek`
+* **vytvoření uživatele:** `heroku run python manage.py createsuperuser --settings=up.settings.production -a uspesnyprvnacek`
 * **připojení k DB z externí aplikace** - je potřeba přidat do URI na konec `?sslmode=require`
 
 * **kopírování DB mezi aplikacemi:** 
@@ -49,8 +49,8 @@ Ten se pak dá ve vzdáleném terminálu zobrazit díky **[TerminalImageViewer](
 1. v souboru **`.env` nastavíme `MANUAL_PRODUCTION=True`**
 2. **`yarn install`** (z kořenového adresáře – automaticky se pak provede i build)
 3. přes `manage.py` spustit:
-    1. **`collectstatic --settings=up.production_settings --noinput`**
-    2. **`runserver --settings=up.production_settings 0.0.0.0:8000`**
+    1. **`collectstatic --settings=up.settings.production --noinput`**
+    2. **`runserver --settings=up.settings.production 0.0.0.0:8000`**
 > **Poznámka: otevření aplikace na jiném zařízení v síti**
 > 
 > Aplikace je připravena také na zobrazení z dalších zařízeních v síti (např. z mobilního telefonu). Obvykle je potřeba provést tyto 2 kroky:
