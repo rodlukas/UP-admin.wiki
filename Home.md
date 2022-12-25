@@ -1,12 +1,12 @@
 # Užitečné příkazy
-## yarn/pipenv
+## npm/yarn/pipenv
 
-| yarn                  | pipenv                                        |
-| -----------           | -----------                                   |
-| `yarn outdated`       | `pipenv update --outdated`                    |
-| `yarn add/remove/upgrade [package \| package@version]`, `--dev` přepínač, `yarn upgrade-interactive [--latest]`   | `pipenv install/uninstall/update [ \| pkg]`, `--dev` přepínač        |
-| `yarn install`        | `pipenv install`, `--dev` přepínač            |
-| ---                   | aktivace virt. prostředí: `pipenv shell`      |
+| npm | yarn                  | pipenv                                        |
+| ----------- | -----------           | -----------                                   |
+|`npm outdated` | `yarn outdated`       | `pipenv update --outdated`                    |
+|`npm install/uninstall/update [package \| package@version]`, `-D` | `yarn add/remove/upgrade [package \| package@version]`, `--dev`, `yarn upgrade-interactive [--latest]`   | `pipenv install/uninstall/update [ \| pkg]`, `--dev` přepínač        |
+|`npm install` | `yarn install`        | `pipenv install`, `--dev` přepínač            |
+|---| ---                   | aktivace virt. prostředí: `pipenv shell`      |
 
 ## python
 pro simulaci casove prodlevy pozadavku ve view v pythonu lze pouzit:
@@ -35,6 +35,38 @@ pro simulaci casove prodlevy pozadavku ve view v pythonu lze pouzit:
     6. smazání staré DB: `heroku addons:destroy HEROKU_POSTGRESQL_LAVENDER`
 
 * **CZ řazení** - viz [heroku dokumentace](https://help.heroku.com/JSPK1LZU/how-to-change-an-order-result-by-locale-on-heroku-postgres) a příslušný [soubor](https://github.com/rodlukas/UP-admin/tree/master/admin/migrations/0037_auto_20190202_0956.py) s migrací
+
+## Fly.io
+### spusteni nove instance na fly.io
+```
+fly launch
+nedeployovat
+nastavit secrety pres fly secrets set DDD=dd
+fly postgres create
+nastavit "xxxx-db" nazev
+flyctl postgres attach --app <app-name> <postgres-app-name>
+```
+
+### naliti sample dat do postgresql
+```
+fly ssh console -a uspesnyprvnacek-test-db
+cat >> sampledata.psql << EOF
+vlozit obsah souboru z repa zde a napsat newline a EOF
+psql "psql url vcetne db" -f sampledata.psql
+```
+
+### migrace postgresql z heroku na fly.io podporujici zmenu collation
+```
+pg_dump --no-acl --no-owner -d "$$$heroku PSQL URL vcetne DB$$$" | sed 's/libc/icu/g' | sed 's/\.utf8//g' | psql -d "$$$fly.io PSQL URL vcetne DB$$$"
+```
+
+### dalsi
+```
+fly auth logout/login
+fly ssh console -a uspesnyprvnacek-test, zdrojaky v /usr/src/up-admin
+fly secrets set XY=z / fly secrets unset XY
+```
+
 
 ## testování
 V případě problémů při UI testování lze pořídit screenshot
