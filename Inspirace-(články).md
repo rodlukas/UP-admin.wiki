@@ -1,5 +1,11 @@
 ## Články pro inspiraci
 
+### docker
+* https://blog.logrocket.com/dockerizing-django-app/
+* https://realpython.com/django-development-with-docker-compose-and-machine/
+
+
+
 ### react unit testing
 * https://kentcdodds.com/blog/stop-mocking-fetch
 * https://www.robinwieruch.de/react-testing-library
