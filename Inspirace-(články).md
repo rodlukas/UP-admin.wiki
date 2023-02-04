@@ -3,6 +3,7 @@
 ### docker
 * https://blog.logrocket.com/dockerizing-django-app/
 * https://realpython.com/django-development-with-docker-compose-and-machine/
+* https://testdriven.io/blog/dockerizing-django-with-postgres-gunicorn-and-nginx/
 
 
 
