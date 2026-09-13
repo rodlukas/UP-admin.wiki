@@ -60,6 +60,37 @@ psql "psql url vcetne db" -f sampledata.psql
 pg_dump --no-acl --no-owner -d "$$$heroku PSQL URL vcetne DB$$$" | sed 's/libc/icu/g' | sed 's/\.utf8//g' | psql -d "$$$fly.io PSQL URL vcetne DB$$$"
 ```
 
+### upgrade major verze postgresql (legacy/flex cluster)
+> `fly image update` umí jen minor verze v rámci stejného major image. Na major upgrade (např. 14→18)
+> je potřeba nový cluster + ruční `pg_dump`/`pg_restore` – `fly postgres import` nepoužívat, padá bez
+> jakéhokoli detailu. Plný postup a všechny pasti viz `TODO.md` v repu, tady jen výtah.
+
+* zjisti size/volume/skutečné jméno DB (jméno clusteru `<app>-db` **≠** jméno databáze uvnitř):
+  `fly machine list -a <cluster>`, `fly volumes list -a <cluster>`, `fly postgres db list -a <cluster>`
+* nový cluster: `fly postgres create --name <novy> --region <region> --flex --initial-cluster-size 1 --vm-size <> --volume-size <> -o personal`
+* dump/restore přímo na novém stroji (`fly ssh console -a <novy-cluster>`), zdroj přes
+  `<stary-cluster>.internal` (`.flycast` se nemusí přeložit i pro zdravou appku):
+    ```
+    pg_dump "postgres://postgres@<stary-cluster>.internal:5432/<dbname>?sslmode=disable" -Fc -v -f /tmp/dump.fc
+    createdb -h localhost -U postgres <dbname>
+    pg_restore -h localhost -U postgres -d <dbname> --no-owner -v /tmp/dump.fc
+    ```
+* ověř row-county mezi starou/novou DB, pak krátké maintenance okno + fresh re-dump (drop+recreate
+  cíle přes `dropdb`/`createdb`), pak cutover:
+    ```
+    fly postgres detach <stary-cluster> --app <app>
+    fly secrets unset DATABASE_URL -a <app>
+    fly postgres attach <novy-cluster> --app <app> --database-name <dbname> --database-user <dbname> -y
+    fly secrets deploy -a <app>
+    ```
+* `detach` může spadnout na `role ... cannot be dropped because some objects depend on it` – neškodné,
+  pokračovat rovnou na `attach`
+* po `attach` VŽDY `fly secrets deploy` – jinak se secret na už běžících strojích nenasadí a appka
+  zůstane v restart-loopu bez `DATABASE_URL`
+* produkční heslo do AI chatu nikdy neposílat (ani placeholder-free copy-paste výstupu terminálu)
+* starý cluster nech pár dní běžet jako rollback pojistku, pak ručně (nikdy neautomatizovat)
+  `fly postgres destroy <stary-cluster>`
+
 ### dalsi
 ```
 fly auth logout/login
